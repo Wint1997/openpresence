@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    # Windows so the Windows spawn paths (detached pm2 hand-off,
+    # `cmd /c start`, verbatim args) are exercised on the same OS the app targets.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Audit (advisory)
+        run: npm audit --omit=dev
+        continue-on-error: true

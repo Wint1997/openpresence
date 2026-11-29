@@ -1,0 +1,41 @@
+{
+  "name": "openpresence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local, human-in-the-loop Reddit radar: ranks posts by momentum and has Claude draft grounded replies you review and post yourself.",
+  "author": "Wint Thiri Naing",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wint1997/openpresence.git"
+  },
+  "homepage": "https://github.com/Wint1997/openpresence#readme",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "bg": "pm2 start ecosystem.config.cjs",
+    "bg:stop": "pm2 stop openpresence",
+    "bg:restart": "pm2 restart openpresence",
+    "bg:logs": "pm2 logs openpresence",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "bottleneck": "^2.19.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "playwright": "^1.61.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

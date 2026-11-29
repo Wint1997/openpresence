@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenPresence</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <script>
+    // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+    (function () { try { var t = localStorage.getItem('op-theme'); if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
+  <div id="app">
+    <aside class="rail">
+      <div class="brand"><span class="dot"></span> OpenPresence</div>
+      <nav id="nav" aria-label="Main">
+        <div class="nav-group">Work</div>
+        <button data-view="radar" class="active" title="Live, on-demand scan">Radar</button>
+        <button data-view="queue" title="Durable inbox: background picks, saved picks, and replies">Inbox <span id="queueBadge" class="badge hidden"></span></button>
+        <button data-view="respond" title="Paste a Reddit link and draft a reply">Respond</button>
+        <button data-view="tracked">Tracked</button>
+        <button data-view="posts">New posts</button>
+        <div class="nav-group">Setup</div>
+        <button data-view="knowledge">Knowledge</button>
+        <button data-view="accounts">Account</button>
+        <button data-view="settings">Settings</button>
+        <button data-view="activity">Activity</button>
+      </nav>
+      <div class="rail-accounts" id="railAccounts" aria-label="Accounts"></div>
+      <div class="rail-system">
+        <button id="btnRestart" class="btn xs ghost" title="Gracefully restart the server">⟳ Restart</button>
+        <button id="btnShutdown" class="btn xs ghost" title="Stop the server">⏻ Shutdown</button>
+      </div>
+      <div class="theme-toggle" id="themeToggle" role="group" aria-label="Theme">
+        <button data-mode="system" title="Match your system theme">System</button>
+        <button data-mode="light" title="Light theme">Light</button>
+        <button data-mode="dark" title="Dark theme">Dark</button>
+      </div>
+      <div class="rail-foot">
+        <span id="claudeMode" class="mode"></span>
+        <span class="posture">human approves every post</span>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
